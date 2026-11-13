@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindLog - Diário de Emoções</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+    <h1>MindLog</h1>
+    <p>Registre como você se sente e acompanhe seus padrões.</p>
+</header>
+
+<main class="container">
+
+    <p id="aviso" class="aviso" hidden></p>
+
+    <section class="cartao" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Resumo</h2>
+        <div class="resumo">
+            <div class="resumo-item">
+                <span class="resumo-valor" id="resumo-total">0</span>
+                <span class="resumo-rotulo">registros</span>
+            </div>
+            <div class="resumo-item">
+                <span class="resumo-valor" id="resumo-emocao">-</span>
+                <span class="resumo-rotulo">emoção mais frequente</span>
+            </div>
+            <div class="resumo-item">
+                <span class="resumo-valor" id="resumo-media">-</span>
+                <span class="resumo-rotulo">intensidade média</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Novo registro</h2>
+        <form id="form-registro" novalidate>
+            <div class="linha">
+                <label>Emoção
+                    <select id="campo-emocao" required></select>
+                </label>
+                <label>Intensidade (1 a 5)
+                    <select id="campo-intensidade" required>
+                        <option value="1">1 - Muito fraca</option>
+                        <option value="2">2 - Fraca</option>
+                        <option value="3" selected>3 - Média</option>
+                        <option value="4">4 - Forte</option>
+                        <option value="5">5 - Muito forte</option>
+                    </select>
+                </label>
+            </div>
+            <label>O que causou isso? (opcional)
+                <input type="text" id="campo-gatilho" maxlength="100" placeholder="Ex.: prova, conversa, trânsito">
+            </label>
+            <label>Nota (opcional)
+                <textarea id="campo-nota" maxlength="500" rows="3" placeholder="Escreva o que quiser lembrar"></textarea>
+            </label>
+            <p id="erro-form" class="erro" hidden></p>
+            <div class="acoes">
+                <button type="submit" id="botao-salvar" class="botao botao-principal">Salvar registro</button>
+                <button type="button" id="botao-cancelar" class="botao" hidden>Cancelar edição</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Histórico</h2>
+        <div class="filtros">
+            <label>Emoção
+                <select id="filtro-emocao">
+                    <option value="">Todas</option>
+                </select>
+            </label>
+            <label>Período
+                <select id="filtro-periodo">
+                    <option value="">Todo o histórico</option>
+                    <option value="1">Hoje</option>
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30">Últimos 30 dias</option>
+                </select>
+            </label>
+        </div>
+        <ul id="lista-registros" class="lista"></ul>
+        <p id="lista-vazia" class="vazio" hidden>Nenhum registro encontrado.</p>
+    </section>
+
+</main>
+
+<!-- Janela com o texto completo de um registro -->
+<dialog id="modal-registro" class="modal" aria-labelledby="modal-titulo">
+    <div class="modal-conteudo">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-meta" class="modal-meta"></p>
+        <div id="modal-bloco-gatilho" class="modal-bloco">
+            <h3>O que causou isso?</h3>
+            <p id="modal-gatilho"></p>
+        </div>
+        <div id="modal-bloco-nota" class="modal-bloco">
+            <h3>Nota</h3>
+            <p id="modal-nota"></p>
+        </div>
+        <div class="acoes">
+            <button type="button" id="modal-fechar" class="botao botao-principal">Fechar</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

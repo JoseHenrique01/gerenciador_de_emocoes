@@ -1,0 +1,6 @@
+backend/target/
+.idea/
+.vscode/
+*.iml
+# Banco local: remova esta linha se quiser versionar os dados
+backend/data/
